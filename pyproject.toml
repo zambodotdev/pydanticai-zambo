@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pydanticai-zambo"
+version = "0.1.0"
+description = "Zambo tools for Pydantic AI agents: run real jobs, get a verifiable receipt for every call."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Brennan Zambo" },
+]
+keywords = ["pydantic-ai", "mcp", "ai-agents", "receipts", "zambo"]
+dependencies = [
+    "pydantic-ai",
+    "requests",
+]
+
+[project.urls]
+Homepage = "https://zambo.dev"
+Repository = "https://github.com/zambodotdev/pydanticai-zambo"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pydanticai_zambo"]
