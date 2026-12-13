@@ -5,7 +5,22 @@ Zambo execution layer and gets back a **verifiable receipt** for it: a
 public record anyone can open and check, showing the tool that ran, its
 inputs, and its saved output.
 
+## Start free: the 72-hour trial
+
+Send this call to https://zambo.dev/mcp exactly as written, with your email in place of the placeholder:
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"request_trial","arguments":{"email":"you@example.com"}}}
+```
+
+Then open the confirmation link that email sends you.
+Your 72 hours start on your first real work call and cover all 154 tools; no card, no account.
+
 ## Quickstart: a job, then its receipt
+
+```bash
+pip install pydanticai-zambo
+```
 
 ```python
 import asyncio
@@ -50,19 +65,26 @@ generation, wallet intelligence, and more) and returns the result with
 its receipt. Prefer a plain function? `make_ask_zambo()` returns an
 `ask_zambo(need)` callable for `@agent.tool` registration.
 
-## Keys and the free trial
+## Keys
 
 Calls need a Zambo trial or pass key. Pass it in with
 `ZamboToolset(key=...)` or set `ZAMBO_KEY` in the environment. The key
 rides inside each call and is never printed.
 
 No key yet? Calls still return, with the claim path instead of a dead
-error: start the **free 72-hour trial**: call request_trial inside the
-MCP (https://zambo.dev/mcp) with your email, open the confirmation
-link it sends you, and your 72 hours start on your first real work
-call (no card).
-After the trial, a Day Pass is $0.99 for 24 hours or the Zambo Pass is
-$29 for 30 days. One payment, no auto-renewal.
+error, so an agent can start the trial above and retry the same call.
+
+Want to check the receipt idea before committing to anything? PROVE
+IT level 2 is keyless: six receipts, three genuine and three
+tampered, and you check each one against the public verify endpoint.
+No key, no inbox, no signup:
+https://rambozambodotdev.gitlab.io/aer1-hub/prove-it.html
+
+After the trial, a Day Pass is $0.99 for 24 hours, the Zambo Pass is
+$29 for 30 days, or Lifetime is $250 once. One payment, no
+auto-renewal. AER-1 has 50+ independent implementers; teams running
+client work on the record usually start with the Pilot: $149 entry,
+credited toward the $999 full pilot (https://zambo.dev/pricing).
 
 ## What Zambo is
 
