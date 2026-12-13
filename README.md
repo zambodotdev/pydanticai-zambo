@@ -82,9 +82,9 @@ https://rambozambodotdev.gitlab.io/aer1-hub/prove-it.html
 
 After the trial, a Day Pass is $0.99 for 24 hours, the Zambo Pass is
 $29 for 30 days, or Lifetime is $250 once. One payment, no
-auto-renewal. AER-1 has 50+ independent implementers; teams running
-client work on the record usually start with the Pilot: $149 entry,
-credited toward the $999 full pilot (https://zambo.dev/pricing).
+auto-renewal. AER-1 has 50+ independent implementers. The Pilot is
+$149 entry, credited toward the $999 full pilot
+(https://zambo.dev/pricing).
 
 ## What Zambo is
 
