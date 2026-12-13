@@ -14,7 +14,13 @@ Send this call to https://zambo.dev/mcp exactly as written, with your email in p
 ```
 
 Then open the confirmation link that email sends you.
-Your 72 hours start on your first real work call and cover all 154 tools; no card, no account.
+Your 72 hours start on your first real work call and cover all 154 tools; no card, and no account beyond the email confirmation.
+
+## First run: the user claims, the workflow carries it
+
+In production, do not walk the user through the call above by hand. On the first real job, the workflow asks for the email once, in the surface the user is already in, sends the same request_trial call itself, and surfaces one line inline: open the confirmation link it sent you. After the user clicks the confirmation link, they supply the trial key: put it in ZAMBO_KEY and the job retries as the next step, not a new session.
+
+The paid upgrade works the same way: when the trial ends or a job needs the paid layer, present the Day Pass or Pass as the next step of the same job. The canonical copy-paste block for the whole pattern: https://github.com/zambodotdev/zambo-skills/blob/main/skills/zambo-router/CLAIM-STEP.md
 
 ## Quickstart: a job, then its receipt
 
@@ -23,6 +29,9 @@ pip install pydanticai-zambo
 ```
 
 ```python
+# First run claim step: implement the workflow-carried claim in
+# "First run" above before the first call. The full pattern is
+# CLAIM-STEP.md in the zambo-router skill (zambo-skills repo).
 import asyncio
 from pydanticai_zambo import ZamboToolset
 
@@ -34,9 +43,8 @@ async def main():
         "live_price", {"symbol": "BTC"}, None, tools["live_price"]
     )
     print(result)
-    # BTC - $46,698.46 USD ... Receipt: https://zambo.dev/run/<id>
-    # Open the receipt URL: the call, its inputs, and its output,
-    # checkable by anyone at https://zambo.dev/verify/
+    # the live_price result prints here ... Receipt: https://zambo.dev/run/<id>
+    # Open the receipt URL and check it at https://zambo.dev/verify/
 
 asyncio.run(main())
 ```
@@ -54,7 +62,7 @@ agent = Agent("openai:gpt-5", toolsets=[ZamboToolset()])
 ```
 
 One tool is generated per live Zambo tool, straight from the server's
-own schemas, so the tool set your agent sees always matches the
+own schemas, so the tool set your agent sees matches the
 endpoint at https://zambo.dev/mcp (154 tools on the full surface).
 
 ## Just ask, in plain language
@@ -72,7 +80,7 @@ Calls need a Zambo trial or pass key. Pass it in with
 rides inside each call and is never printed.
 
 No key yet? Calls still return, with the claim path instead of a dead
-error, so an agent can start the trial above and retry the same call.
+error, so an agent can start the trial above and, once the key is set, retry the same call.
 
 Want to check the receipt idea before committing to anything? PROVE
 IT level 2 is keyless: six receipts, three genuine and three
